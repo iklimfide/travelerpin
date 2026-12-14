@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@/lib/i18n/navigation";
 import { usePathname, useRouter } from "next/navigation";
+import { useAuthModal } from "@/components/auth/AuthModalProvider";
 import { useAddDestination } from "@/components/add/AddDestinationProvider";
 import { useNextRouteDestination } from "@/components/add/NextRouteDestinationProvider";
 import { useWishlistDestination } from "@/components/add/WishlistDestinationProvider";
@@ -111,6 +112,7 @@ export function DashboardBottomBar({ ownProfile }: DashboardBottomBarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { open: openAddDestination, isOpen: addDestinationOpen } = useAddDestination();
+  const { isOpen: authModalOpen } = useAuthModal();
   const { open: openNextRouteDestination } = useNextRouteDestination();
   const { openNextRouteModal } = useDashboardAdd();
   const { open: openWishlistDestination } = useWishlistDestination();
@@ -118,6 +120,9 @@ export function DashboardBottomBar({ ownProfile }: DashboardBottomBarProps) {
   const [mounted, setMounted] = useState(false);
   const isDesktopNav = useIsDesktopDashboardNav();
   const currentPath = pathname ?? "/";
+  const barePath = stripLocalePrefix(currentPath);
+  const onAuthRoute = barePath === "/login" || barePath === "/register";
+  const hideAddWhileAuth = authModalOpen || onAuthRoute;
   const username = ownProfile?.username ?? null;
   const isGuest = !username;
   // Guests always use the top bar (mobile + desktop); signed-in users only on desktop.
@@ -252,14 +257,16 @@ export function DashboardBottomBar({ ownProfile }: DashboardBottomBarProps) {
             </button>
             <NavLink item={mapItem} pathname={pathname} />
             <div className="dashboard-bottom-bar__add-slot">
-              <button
-                type="button"
-                className="dashboard-bottom-bar__add"
-                aria-label={dashboardNavMessages.add}
-                onClick={handleAddClick}
-              >
-                <PlusIcon />
-              </button>
+              {hideAddWhileAuth ? null : (
+                <button
+                  type="button"
+                  className="dashboard-bottom-bar__add"
+                  aria-label={dashboardNavMessages.add}
+                  onClick={handleAddClick}
+                >
+                  <PlusIcon />
+                </button>
+              )}
             </div>
             {notificationsNav}
             {profileNav}
@@ -271,15 +278,12 @@ export function DashboardBottomBar({ ownProfile }: DashboardBottomBarProps) {
 
   if (!mounted) return null;
 
-  const barePath = stripLocalePrefix(currentPath);
-  const onAuthRoute = barePath === "/login" || barePath === "/register";
-  const showAddFab = (isDesktopNav || isGuest) && !addDestinationOpen;
+  const showAddFab =
+    (isDesktopNav || isGuest) && !addDestinationOpen && !hideAddWhileAuth;
   const desktopAddFab = showAddFab ? (
       <button
         type="button"
-        className={`dashboard-desktop-add-fab${
-          onAuthRoute ? " dashboard-desktop-add-fab--over-auth" : ""
-        }`}
+        className="dashboard-desktop-add-fab"
         aria-label={dashboardNavMessages.add}
         onClick={handleAddClick}
       >

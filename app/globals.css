@@ -2908,10 +2908,6 @@ a.save-destination-modal__name-link:hover {
   transform: translateX(-50%) translateY(0);
 }
 
-.dashboard-desktop-add-fab--over-auth {
-  z-index: 125;
-}
-
 .dashboard-bottom-bar__icon--badge-host {
   position: relative;
 }

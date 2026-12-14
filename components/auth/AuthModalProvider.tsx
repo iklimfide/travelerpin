@@ -26,6 +26,7 @@ type OpenAuthModalOptions = {
 type AuthModalContextValue = {
   open: (options: OpenAuthModalOptions) => void;
   close: () => void;
+  isOpen: boolean;
 };
 
 const AuthModalContext = createContext<AuthModalContextValue | null>(null);
@@ -36,6 +37,7 @@ export function useAuthModal(): AuthModalContextValue {
     return {
       open: () => {},
       close: () => {},
+      isOpen: false,
     };
   }
   return ctx;
@@ -79,7 +81,11 @@ function AuthModalProviderInner({ children }: { children: ReactNode }) {
   }, [routeMode, nextFromUrl]);
 
   const open = useCallback((options: OpenAuthModalOptions) => {
-    setOpenState({ mode: options.mode, next: sanitizeNext(options.next ?? null) });
+    const next = sanitizeNext(options.next ?? null);
+    setOpenState((prev) => {
+      if (prev?.mode === options.mode && prev.next === next) return prev;
+      return { mode: options.mode, next };
+    });
   }, []);
 
   const close = useCallback(() => {
@@ -92,7 +98,11 @@ function AuthModalProviderInner({ children }: { children: ReactNode }) {
     }
   }, [router, routeMode, nextFromUrl]);
 
-  const ctxValue = useMemo(() => ({ open, close }), [open, close]);
+  const isOpen = Boolean(openState);
+  const ctxValue = useMemo(
+    () => ({ open, close, isOpen }),
+    [open, close, isOpen]
+  );
 
   const active = openState;
   const isLogin = active?.mode === "login";

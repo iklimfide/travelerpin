@@ -14,13 +14,15 @@ function AuthModalRouteInner({ mode }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const openAuthModal = authModal.open;
+
   useEffect(() => {
     // Keep modal open while user is on these routes (URL may be /tr/login).
     const barePath = stripLocalePrefix(pathname ?? "/");
     if (barePath !== "/login" && barePath !== "/register") return;
     const next = searchParams?.get("next") ?? undefined;
-    authModal.open({ mode, next });
-  }, [authModal, mode, pathname, searchParams]);
+    openAuthModal({ mode, next });
+  }, [openAuthModal, mode, pathname, searchParams]);
 
   return null;
 }
