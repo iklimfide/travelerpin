@@ -1,60 +1,48 @@
-# TravelerPin — MVP
+# TravelerPin
 
-Minimalist travel map platform at [travelerpin.com](https://travelerpin.com). Mark countries and cities, attach one photo or Instagram post per city, share your public profile. Legacy domain `seemycountries.com` redirects here.
+How much of the world have you explored?
 
-## Stack
+TravelerPin is a travel map and community project that helps people record the places they have visited, share their experiences and discover their next destinations.
 
-- **Next.js 16** (App Router, Turbopack)
-- **Supabase** (Auth, PostgreSQL, Storage)
-- **SVG world map** (world-atlas + d3-geo — no Google Maps)
-- **next-intl** (English first, i18n-ready)
-- **sharp** (WebP compression, max 1080px width)
+🌍 Official website: [travelerpin.com](https://travelerpin.com)
 
-## Setup
+## What is TravelerPin?
 
-1. Create a [Supabase](https://supabase.com) project.
+Every journey deserves a place on the map. TravelerPin turns your travel history into a personal, shareable map: pin the countries, cities and theme parks you have visited, build your travel profile and share it with a single link.
 
-2. Copy env file and add credentials:
-   ```bash
-   cp .env.local.example .env.local
-   ```
+It is also a place to learn from other travelers — whether you are exploring your own country, planning your first international trip or revisiting a favorite destination.
 
-3. Run the SQL migration in Supabase SQL Editor:
-   `supabase/migrations/001_initial_schema.sql`
+## Features
 
-4. Create a **Cloudflare R2** bucket for city/park photos and add credentials to `.env.local` (see `.env.local.example`). Enable public access on the bucket (R2 dev subdomain or custom domain) and set `R2_PUBLIC_BASE_URL`.
+- **Personal travel map:** Pin visited countries, cities and theme parks.
+- **Travel profile:** Share your map, travel statistics and memories through a personal profile.
+- **Travel community:** Discover destinations, follow travelers, ask questions and exchange recommendations.
+- **Photos and social links:** Share memories connected to real destinations.
+- **Wishlist and route planning:** Keep track of places you want to visit and organize future journeys.
+- **Repeat visits:** Record return trips without inflating the number of distinct places visited.
+- **Accessible browsing:** Explore public profiles and destinations without creating an account.
 
-5. Install and run:
-   ```bash
-   npm install
-   npm run dev
-   ```
+## Technology
 
-## Routes
+TravelerPin V2 is developed with:
 
-| Route | Description |
-|-------|-------------|
-| `/` | Landing page |
-| `/register` | Sign up (username, email, password) |
-| `/login` | Log in |
-| `/dashboard` | Manage your map (authenticated) |
-| `/u/[username]` | Public travel profile |
+- Next.js, React and TypeScript
+- Supabase (PostgreSQL and authentication)
+- Cloudflare R2 for image storage
+- Vercel for hosting
 
-## SRS coverage (MVP)
+The project is designed around a responsive interface, structured destination data, privacy-conscious account features and an efficient community feed.
 
-- [x] User registration with unique username → `/u/username`
-- [x] Countries \| Cities stats counter
-- [x] SVG vector map with country fill + city pins
-- [x] Hover labels on pins
-- [x] Popup: 1 media (photo OR Instagram), 1000-char note with scroll
-- [x] Instagram lazy embed on popup open
-- [x] Image upload → WebP, max 1080px
-- [x] English UI with `messages/en.json` for future locales
-- [x] Supabase RLS policies
+## Project philosophy
 
-## Next steps
+TravelerPin began as an independent hobby project for people who love discovering new places. The goal is to make travel history and travel knowledge easier to share, without turning travel into a competition.
 
-- Geocoding autocomplete for city coordinates
-- OAuth (Google / Apple)
-- Turkish locale (`messages/tr.json`)
-- Open Graph meta for social sharing previews
+You do not need live location tracking to tell the story of where you have been.
+
+## Türkçe
+
+TravelerPin, gezdiğiniz ülke, şehir ve tema parklarını kendi seyahat haritanızda işaretleyebileceğiniz, anılarınızı paylaşabileceğiniz ve yeni rotalar keşfedebileceğiniz bir gezgin topluluğu projesidir.
+
+Kişisel seyahat profilinizi tek bir bağlantıyla paylaşabilir, diğer gezginlerin deneyimlerinden yararlanabilir ve bir sonraki seyahatinizi planlayabilirsiniz.
+
+Kaç ülke gezdin? Kendi seyahat hikâyeni oluştur: [travelerpin.com](https://travelerpin.com).
